@@ -4,9 +4,9 @@ Uniovi Simur NVIDIA Cluster with llama.cpp RCP engine
 ## Hardware
 
 | Node | NVIDIA Card | VRAM | CUDA Cores | Memory Interface | Bus Type | Maximum PCIe Link Speed | Graphics Clock | Memory Transfer Rate |
-| :--- | :--- | :--- | :--- |:--- |:--- |:--- |:--- |:--- |:--- | 
-| AMENO | NVIDIA GeForce RTX 4060 Ti | 16 GB | 4352 | 128-bit | PCI Express x8 Gen3 | 8,0 GT/s | 210Mhz | 810 Mhz |
-| ABURRIDO | NVIDIA GeForce RTX 5090 | 32 GB | 21760 | 512-bit | PCI Express x16 Gen5 | 32,0 GT/s | 195Mhz | 810 Mhz |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| AMENO | NVIDIA GeForce RTX 4060 Ti | 16 GB | 4352 | 128-bit | PCI Express x8 Gen3 | 8,0 GT/s | 210 MHz | 810 MHz |
+| ABURRIDO | NVIDIA GeForce RTX 5090 | 32 GB | 21760 | 512-bit | PCI Express x16 Gen5 | 32,0 GT/s | 195 MHz | 810 MHz |
 
 ## Steps
 
