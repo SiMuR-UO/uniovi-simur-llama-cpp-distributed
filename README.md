@@ -1,5 +1,5 @@
 # Description
-Uniovi Simur NVIDIA Cluster with llama.cpp LLM RCP Engine
+Uniovi Simur NVIDIA Cluster with llama.cpp RCP engine
 
 ## Hardware
 
