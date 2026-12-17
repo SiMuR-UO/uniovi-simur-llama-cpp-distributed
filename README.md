@@ -14,9 +14,9 @@ Uniovi Simur NVIDIA Cluster with llama.cpp RCP engine
 - [ABURRIDO llama.cpp](./install-llama-cpp-aburrido.md)
 
 ## Check
-After open de server in AMENO and ABURRIDO and load [llama3.3:70b-instruct-q4_K_M](https://ollama.com/library/llama3.3:70b-instruct-q4_K_M) (New state of the art 70B model. Llama 3.3 70B offers similar performance compared to the Llama 3.1 405B model.)
+After open de server in AMENO and ABURRIDO GPU nodes and load the model [llama3.3:70b-instruct-q4_K_M](https://ollama.com/library/llama3.3:70b-instruct-q4_K_M):New state of the art 70B model. Llama 3.3 70B offers similar performance compared to the Llama 3.1 405B model.
 
-Check the distribution of the model's layers between nodes (33% for AMENO and 67% for ABURRIDO)
+Check the distribution of the model's layers between GPU nodes: 33% for AMENO and 67% for ABURRIDO
 ```shell
 $ nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv
 name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
@@ -39,7 +39,7 @@ This is completely normal in layer-wise distributed inference (-sm layer):
 Processing is sequential: first the layers assigned to one GPU run, and then those of the other.
 At the exact moment you took the screenshot, the RTX 4060 Ti (ameno) was executing its layers (or transferring activations), while the RTX 5090 (aburrido) had already finished its turn or was waiting for the next batch. Also, the 5090 computes much faster than the 4060 Ti, so it spends less time at 100% utilization.
 
-To check in realtime execute in each node this command and send a new promt:
+To check in realtime the execution of a prompt execute this command in both GPU nodes and watch:
 ```shell
 $ watch -n 0.3 nvidia-smi --query-gpu=memory.used,utilization.gpu,power.draw --format=csv
 ```
