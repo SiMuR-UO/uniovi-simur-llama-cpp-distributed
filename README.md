@@ -36,3 +36,6 @@ To check in realtime execute in each node this command and send a new promt:
 ```shell
 $ watch -n 0.3 nvidia-smi --query-gpu=memory.used,utilization.gpu,power.draw --format=csv
 ```
+
+![NVIDIA RTX-4060 VRAM](./images/nvidia-4060-vram-model.png)
+![NVIDIA RTX-5090 VRAM](./images/nvidia-5090-vram-model.png)
