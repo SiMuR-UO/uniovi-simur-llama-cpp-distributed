@@ -6,8 +6,7 @@ $ sudo apt --fix-broken install -y
 $ sudo apt install -y build-essential cmake git libcurl4-openssl-dev pkg-config libssl-dev
 ```
 
-
-## Descargar la ultima version de nvcc (NVIDIA CUDA Compiler)
+## Download the nvcc (NVIDIA CUDA Compiler) including RPC and compatible with your NVIDIA drivers
 ```shell
 $ sudo apt install -y cuda-toolkit-12-8
 
