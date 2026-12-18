@@ -110,13 +110,13 @@ $ cmake --build build --config Release --target ggml-rpc-server -j $(nproc)
 - Check final llama.cpp compilation binary, called `ggml-rpc-server`
 ```shell
 $ ./build/bin/ggml-rpc-server --help
-ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15956 MiB):
-  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15956 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 32109 MiB):
+  Device 0: NVIDIA GeForce RTX 5090, compute capability 12.0, VMM: yes, VRAM: 32109 MiB
 Usage: ./build/bin/ggml-rpc-server [options]
 
 options:
   -h, --help                       show this help message and exit
-  -t, --threads N                  number of threads for the CPU device (default: 10)
+  -t, --threads N                  number of threads for the CPU device (default: 12)
   -d, --device <dev1,dev2,...>     comma-separated list of devices
   -H, --host HOST                  host to bind to (default: 127.0.0.1)
   -p, --port PORT                  port to bind to (default: 50052)
