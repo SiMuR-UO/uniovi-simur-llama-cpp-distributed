@@ -102,7 +102,7 @@ CMAKE_BUILD_TYPE=Release
 -- Build files have been written to: /home/simur/git/llama.cpp/build
 ```
 
-- Compile llama.cpp for working GPU nodes defining the target ggml-rpc-server (only the RPC server)
+- Compile llama.cpp for working GPU nodes defining the target `ggml-rpc-server` (only the RPC server)
 ```shell
 $ cmake --build build --config Release --target ggml-rpc-server -j $(nproc)
 ```

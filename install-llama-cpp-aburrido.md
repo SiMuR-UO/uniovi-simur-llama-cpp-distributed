@@ -3,7 +3,7 @@
 $ sudo apt install -y build-essential cmake git libcurl4-openssl-dev pkg-config libssl-dev
 ```
 
-## Download the nvcc (NVIDIA CUDA Compiler), including RPC, compatible with your NVIDIA drivers
+## Download the nvcc (NVIDIA CUDA Compiler), including RPC and compatible with your NVIDIA drivers
 ```shell
 $ wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
 $ sudo dpkg -i cuda-keyring_1.1-1_all.deb
