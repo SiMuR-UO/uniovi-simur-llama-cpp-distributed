@@ -31,20 +31,20 @@ $ git clone https://github.com/ggml-org/llama.cpp.git
 
 ## Compile llama.cpp for your NVIDIA Card
 
-- Configure llama.cpp for compilaton on NVIDIA GeForce RTX 5090 with 32 VRAM
+- Configure llama.cpp for compilation on NVIDIA GeForce RTX 4060 with 16 VRAM and each GPU nodes included in the cluster:
 ```shell
-# If you must clean previous compilation before to start
+# If you must clean previous compilation before start
 $ rm -rf build
+```
 
+```shell
+# configure llama.cpp for compilation. Define the NVIDIA compiler nvcc explicity and architecture for your NVIDIA card
 $ cmake -B build \
   -DGGML_CUDA=ON \
   -DGGML_RPC=ON \
   -DCMAKE_CUDA_ARCHITECTURES="89" \
   -DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.8/bin/nvcc
-  -DGGML_CUDA=ON \
-  -DGGML_RPC=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="89" \
-  -DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.8/bin/nvcc
+
 -- The C compiler identification is GNU 13.3.0
 -- The CXX compiler identification is GNU 13.3.0
 -- Detecting C compiler ABI info
@@ -103,46 +103,30 @@ CMAKE_BUILD_TYPE=Release
 -- Build files have been written to: /home/simur/git/llama.cpp/build
 ```
 
-- Compile llama.cpp with the same name as aburrido: ggml-rpc-server
+- Compile llama.cpp for working GPU nodes defining the target ggml-rpc-server (only the RPC server)
 ```shell
 $ cmake --build build --config Release --target ggml-rpc-server -j $(nproc)
 ```
 
-- Check final llama compilation binaries
+- Check final llama.cpp compilation binary, called `ggml-rpc-server`
 ```shell
-$ ls -la build/bin/llama-server build/bin/ggml-rpc-server
+$ ./build/bin/ggml-rpc-server --help
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15956 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Ti, compute capability 8.9, VMM: yes, VRAM: 15956 MiB
+Usage: ./build/bin/ggml-rpc-server [options]
+
+options:
+  -h, --help                       show this help message and exit
+  -t, --threads N                  number of threads for the CPU device (default: 10)
+  -d, --device <dev1,dev2,...>     comma-separated list of devices
+  -H, --host HOST                  host to bind to (default: 127.0.0.1)
+  -p, --port PORT                  port to bind to (default: 50052)
+  -c, --cache                      enable local file cache
 ```
 
-- Check llama compatible with RPC
-```shell
-$ ./build/bin/llama-server --help | grep -i rpc
-```
-
-## Check
+- Open firewall ports if you have any firewall activated:
 ```shell 
 $ sudo ufw allow 50052/tcp
 Reglas actualizadas
 Reglas actualizadas (v6)
-```
-
-Start RPC Server on host
-```shell 
-./build/bin/ggml-rpc-server -H 0.0.0.0 -p 50052
-ggml_cuda_init: failed to initialize CUDA: CUDA driver version is insufficient for CUDA runtime version
-
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-WARNING: Host ('0.0.0.0') is != '127.0.0.1'
-         Never expose the RPC server to an open network!
-         This is an experimental feature and is not secure!
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-Starting RPC server v12.0.0
-  endpoint       : 0.0.0.0:50052
-  local cache    : n/a
-Devices:
-  CPU: Intel(R) Core(TM) i9-10900X CPU @ 3.70GHz (31770 MiB, 31770 MiB free)
-  transport      : TCP
-Accepted client connection
-recv returned 0 (peer closed?)
-Client connection closed
 ```
